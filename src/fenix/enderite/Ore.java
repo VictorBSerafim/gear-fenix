@@ -1,6 +1,7 @@
 package fenix.enderite;
 
 import java.util.Random;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Axis;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -21,6 +22,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.world.WorldLoadEvent;
@@ -44,6 +46,7 @@ final class Ore extends BlockPopulator implements Listener {
     private static final double ORE_SPEED = 1 / 20.0;
     private static final double WRONG_TOOL_SPEED = ORE_SPEED / 20;
     private static final int REACH = 6;
+    private static final String ITEM_ID = "ore";
 
     private final Plugin plugin;
     private final EnderiteItems items;
@@ -100,7 +103,24 @@ final class Ore extends BlockPopulator implements Listener {
         return block.getType() == Material.INFESTED_DEEPSLATE && ((Orientable) block.getBlockData()).getAxis() != Axis.Y;
     }
 
-    void start() {
+/** Common deepslate that turns into the ore when placed. */
+ItemStack createItem() {
+    ItemStack item = new ItemStack(Material.DEEPSLATE);
+    item.editMeta(meta -> {
+        meta.itemName(Component.text("Minério de Enderite", EnderiteItems.COLOR));
+        items.mark(meta, ITEM_ID);
+    });
+    return item;
+}
+
+@EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+public void onPlace(BlockPlaceEvent event) {
+    if (ITEM_ID.equals(items.idOf(event.getItemInHand()))) {
+        event.getBlockPlaced().setBlockData(ore);
+    }
+}
+
+void start() {
         Bukkit.getScheduler().runTaskTimer(plugin, this::watchPlayers, 1, 1);
     }
 

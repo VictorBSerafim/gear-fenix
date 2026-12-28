@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Stream;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -18,6 +19,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class EnderitePlugin extends JavaPlugin implements Listener {
+    /** Hands out the whole catalog, so new items are included as soon as they are added to it. */
+    private static final String EVERYTHING = "tudo";
+
     private final Map<String, ItemStack> catalog = new LinkedHashMap<>();
     private TexturePack texturePack;
 
@@ -45,6 +49,7 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
             recipes.replacePotions();
         }
         Ore ore = new Ore(this, items, getConfig().getInt("minerio.tentativas-por-chunk"));
+        catalog.put("minerio", ore.createItem());
         getServer().getWorlds().forEach(ore::addTo);
         ore.start();
         VoidRescue rescue = new VoidRescue(this, items, Duration.ofMinutes(getConfig().getInt("espera-do-vazio")));
@@ -75,12 +80,16 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
-        ItemStack item = args.length == 1 ? catalog.get(args[0]) : null;
-        if (item == null) {
+        String name = args.length == 1 ? args[0] : "";
+        if (!name.equals(EVERYTHING) && !catalog.containsKey(name)) {
             return false;
         }
         if (sender instanceof Player player) {
-            player.getInventory().addItem(item.clone());
+            for (ItemStack item : name.equals(EVERYTHING) ? catalog.values() : List.of(catalog.get(name))) {
+                for (ItemStack left : player.getInventory().addItem(item.clone()).values()) {
+                    player.getWorld().dropItem(player.getLocation(), left);
+                }
+            }
         } else {
             sender.sendMessage("Use este comando dentro do jogo.");
         }
@@ -89,6 +98,8 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
-        return args.length == 1 ? catalog.keySet().stream().filter(name -> name.startsWith(args[0])).toList() : List.of();
+        return args.length == 1
+            ? Stream.concat(Stream.of(EVERYTHING), catalog.keySet().stream()).filter(name -> name.startsWith(args[0])).toList()
+            : List.of();
     }
 }

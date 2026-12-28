@@ -20,7 +20,7 @@ tirar-dos-baus:
 
 texturas:
   enabled: true
-  url: "https://raw.githubusercontent.com/VictorBSerafim/enderite-fenix/main/dist/enderite-fenix-textures-1.0.0.zip"
-  sha1: "e5cafd77fbe8cada0c570d15867cc732b3326784"
+  url: "https://raw.githubusercontent.com/VictorBSerafim/enderite-fenix/main/dist/enderite-fenix-textures-1.0.1.zip"
+  sha1: "5902516b490df0fd778819042668ec0b14676501"
   prompt: "Texturas da Enderite deste servidor."
   required: false

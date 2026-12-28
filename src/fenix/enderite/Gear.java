@@ -93,6 +93,10 @@ enum Gear {
         } else if (this != SWORD) {
             upgraded.setData(DataComponentTypes.TOOL, faster(upgraded.getData(DataComponentTypes.TOOL)));
         }
+        if (this == HOE) {
+            // Other server packs change the look of the hoe (Vane's sickles do) and may be on top of ours.
+            upgraded.setData(DataComponentTypes.ITEM_MODEL, SHOVEL.base.key());
+        }
         return upgraded;
     }
 

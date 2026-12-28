@@ -4,6 +4,10 @@
     "property": "minecraft:custom_model_data",
     "cases": [
       {
+        "when": "enderitefenix:hoe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/hoe" }
+      },
+      {
         "when": "enderitefenix:shovel",
         "model": { "type": "minecraft:model", "model": "enderitefenix:item/shovel" }
       }

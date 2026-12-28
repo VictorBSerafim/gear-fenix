@@ -58,12 +58,12 @@ Os Olhos do Ender e os cristais do End saem de todos os baús gerados pelo mapa,
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`enderite-fenix-1.0.0.jar`](dist/enderite-fenix-1.0.0.jar) na pasta `plugins` do servidor.
+2. Coloque o [`enderite-fenix-1.0.1.jar`](dist/enderite-fenix-1.0.1.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 As texturas são oferecidas quando o jogador entra. **Para quem recusar, a armadura de Enderite vestida pode ficar invisível** e o minério parece ardósia. Para tornar as texturas obrigatórias, use `required: true` em `plugins/EnderiteFenix/config.yml`. No mesmo arquivo ficam a quantidade de minério, a chance do molde e a espera do vazio. Os textos do jogo estão em português do Brasil.
 
-Operadores podem pegar qualquer item com `/enderite <item>`.
+Operadores podem pegar qualquer item com `/enderite <item>`, ou um de cada com `/enderite tudo`.
 
 ## Como funciona
 

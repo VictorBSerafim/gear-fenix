@@ -4,13 +4,13 @@
     "property": "minecraft:custom_model_data",
     "cases": [
       {
-        "when": "enderitefenix:hoe",
-        "model": { "type": "minecraft:model", "model": "enderitefenix:item/hoe" }
+        "when": "enderitefenix:ore",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:block/enderite_ore" }
       }
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "minecraft:item/netherite_hoe"
+      "model": "minecraft:block/deepslate"
     }
   }
 }
