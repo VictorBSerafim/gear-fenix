@@ -34,7 +34,7 @@ enum Gear {
     private static final double EXTRA_DAMAGE = 1;
     private static final double EXTRA_TOUGHNESS = 1;
     private static final double EXTRA_KNOCKBACK_RESISTANCE = 0.05;
-    private static final Key ARMOR_ASSET = Key.key("enderitefenix", "enderite");
+    static final Key ARMOR_ASSET = Key.key("enderitefenix", "enderite");
 
     final Material base;
     final String command;

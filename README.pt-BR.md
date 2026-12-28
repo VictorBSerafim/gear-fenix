@@ -32,7 +32,7 @@ As peças de Enderite são consertadas com barras de netherite.
 
 Quando um Dragão do End morre, cada jogador que causou dano nele recebe uma escama, direto no inventário. Nada é entregue durante a luta. Quem estiver fora do servidor, morto ou com o inventário cheio recebe assim que puder carregá-la. Dragões invocados de novo também valem.
 
-**Peitoral alado:** na mesa de ferraria, coloque uma escama no lugar do molde, um peitoral de Enderite e um élitro. O resultado protege como o peitoral, voa como o élitro e fica com os encantamentos dos dois. Não dá para desfazer.
+**Peitoral alado:** na mesa de ferraria, coloque uma escama no lugar do molde, um peitoral de Enderite e um élitro. O resultado protege como o peitoral, voa como o élitro e fica com os encantamentos dos dois. Não dá para desfazer. Com um baú nas costas, pelo [Chestpack Fenix](https://github.com/VictorBSerafim/chestpack-fenix), as asas só aparecem no voo.
 
 ## Hardcore Revive
 
@@ -58,7 +58,7 @@ Os Olhos do Ender e os cristais do End saem de todos os baús gerados pelo mapa,
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`enderite-fenix-1.0.1.jar`](dist/enderite-fenix-1.0.1.jar) na pasta `plugins` do servidor.
+2. Coloque o [`enderite-fenix-1.0.2.jar`](dist/enderite-fenix-1.0.2.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 As texturas são oferecidas quando o jogador entra. **Para quem recusar, a armadura de Enderite vestida pode ficar invisível** e o minério parece ardósia. Para tornar as texturas obrigatórias, use `required: true` em `plugins/EnderiteFenix/config.yml`. No mesmo arquivo ficam a quantidade de minério, a chance do molde e a espera do vazio. Os textos do jogo estão em português do Brasil.

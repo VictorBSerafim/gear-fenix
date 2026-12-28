@@ -13,7 +13,7 @@ import org.bukkit.inventory.ItemStack;
 @SuppressWarnings("UnstableApiUsage")
 final class WingedChestplate {
     static final String ID = "winged_chestplate";
-    private static final Key ASSET = Key.key("enderitefenix", "enderite_winged");
+    static final Key ASSET = Key.key("enderitefenix", "enderite_winged");
 
     private WingedChestplate() {
     }

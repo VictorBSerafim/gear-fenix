@@ -56,6 +56,7 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
         rescue.start();
         DragonScales scales = new DragonScales(this, items);
         scales.start();
+        new BackpackWings(items).start(this);
         for (Listener listener : List.of(this, recipes, ore, rescue, scales, new CityLoot(items, getConfig().getDouble("chance-do-molde")))) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
