@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "enderitefenix:ingot",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/ingot" }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_ingot"
+    }
+  }
+}

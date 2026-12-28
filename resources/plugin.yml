@@ -1,0 +1,13 @@
+name: EnderiteFenix
+version: 1.0.0
+main: fenix.enderite.EnderitePlugin
+api-version: "1.21.4"
+description: An End ore that upgrades netherite equipment.
+commands:
+  enderite:
+    description: Entrega um item de Enderite, para testes.
+    usage: "/enderite <item>"
+    permission: enderitefenix.admin
+permissions:
+  enderitefenix.admin:
+    default: op

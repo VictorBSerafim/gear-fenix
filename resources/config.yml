@@ -1,0 +1,26 @@
+# Mudanças neste arquivo valem depois de reiniciar o servidor.
+
+minerio:
+  # Tentativas por chunk nas ilhas externas do End. Só vale para terreno que ainda não foi gerado.
+  tentativas-por-chunk: 3
+
+# Chance, em %, de cada baú das cidades do End ter um molde de melhoria.
+chance-do-molde: 50
+
+# De quanto em quanto tempo, em minutos, o conjunto completo salva o jogador do vazio.
+espera-do-vazio: 20
+
+# Troca as receitas da Bedrock Essence e da Axolotl Blessing, do Hardcore Revive.
+receitas-das-pocoes: true
+
+# Itens que saem de todos os baús gerados pelo mapa, inclusive os de datapacks.
+tirar-dos-baus:
+  - ender_eye
+  - end_crystal
+
+texturas:
+  enabled: true
+  url: "https://raw.githubusercontent.com/VictorBSerafim/enderite-fenix/main/dist/enderite-fenix-textures-1.0.0.zip"
+  sha1: "e5cafd77fbe8cada0c570d15867cc732b3326784"
+  prompt: "Texturas da Enderite deste servidor."
+  required: false
