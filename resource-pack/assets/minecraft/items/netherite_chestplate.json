@@ -5,11 +5,45 @@
     "cases": [
       {
         "when": "enderitefenix:winged_chestplate",
-        "model": { "type": "minecraft:model", "model": "enderitefenix:item/winged_chestplate" }
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:trim_material",
+          "cases": [
+            { "when": "minecraft:quartz", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_quartz" } },
+            { "when": "minecraft:iron", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_iron" } },
+            { "when": "minecraft:netherite", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_netherite" } },
+            { "when": "minecraft:redstone", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_redstone" } },
+            { "when": "minecraft:copper", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_copper" } },
+            { "when": "minecraft:gold", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_gold" } },
+            { "when": "minecraft:emerald", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_emerald" } },
+            { "when": "minecraft:diamond", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_diamond" } },
+            { "when": "minecraft:lapis", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_lapis" } },
+            { "when": "minecraft:amethyst", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_amethyst" } },
+            { "when": "minecraft:resin", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/winged_chestplate_resin" } }
+          ],
+          "fallback": { "type": "minecraft:model", "model": "enderitefenix:item/winged_chestplate" }
+        }
       },
       {
         "when": "enderitefenix:chestplate",
-        "model": { "type": "minecraft:model", "model": "enderitefenix:item/chestplate" }
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:trim_material",
+          "cases": [
+            { "when": "minecraft:quartz", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_quartz" } },
+            { "when": "minecraft:iron", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_iron" } },
+            { "when": "minecraft:netherite", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_netherite" } },
+            { "when": "minecraft:redstone", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_redstone" } },
+            { "when": "minecraft:copper", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_copper" } },
+            { "when": "minecraft:gold", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_gold" } },
+            { "when": "minecraft:emerald", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_emerald" } },
+            { "when": "minecraft:diamond", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_diamond" } },
+            { "when": "minecraft:lapis", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_lapis" } },
+            { "when": "minecraft:amethyst", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_amethyst" } },
+            { "when": "minecraft:resin", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/chestplate_resin" } }
+          ],
+          "fallback": { "type": "minecraft:model", "model": "enderitefenix:item/chestplate" }
+        }
       }
     ],
     "fallback": {

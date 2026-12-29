@@ -5,7 +5,24 @@
     "cases": [
       {
         "when": "enderitefenix:helmet",
-        "model": { "type": "minecraft:model", "model": "enderitefenix:item/helmet" }
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:trim_material",
+          "cases": [
+            { "when": "minecraft:quartz", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_quartz" } },
+            { "when": "minecraft:iron", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_iron" } },
+            { "when": "minecraft:netherite", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_netherite" } },
+            { "when": "minecraft:redstone", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_redstone" } },
+            { "when": "minecraft:copper", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_copper" } },
+            { "when": "minecraft:gold", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_gold" } },
+            { "when": "minecraft:emerald", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_emerald" } },
+            { "when": "minecraft:diamond", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_diamond" } },
+            { "when": "minecraft:lapis", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_lapis" } },
+            { "when": "minecraft:amethyst", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_amethyst" } },
+            { "when": "minecraft:resin", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/helmet_resin" } }
+          ],
+          "fallback": { "type": "minecraft:model", "model": "enderitefenix:item/helmet" }
+        }
       }
     ],
     "fallback": {

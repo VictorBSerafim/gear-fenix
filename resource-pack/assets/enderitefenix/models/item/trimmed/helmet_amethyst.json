@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "enderitefenix:item/helmet",
+    "layer1": "enderitefenix:trims/helmet_amethyst"
+  }
+}

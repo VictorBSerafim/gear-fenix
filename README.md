@@ -28,6 +28,8 @@ The ore only appears in chunks generated after the plugin is installed.
 
 Enderite pieces are repaired with netherite ingots.
 
+Armor trims stay when a piece is upgraded. All patterns show on the worn armor, and the item icon takes the colour of the trim material.
+
 ## Dragon scale
 
 When an Ender Dragon dies, every player who hurt it gets one scale, straight into the inventory. Nothing is given during the fight. Players who are away, dead or have a full inventory get theirs as soon as they can carry it. Dragons summoned again count too.
@@ -58,7 +60,7 @@ Eyes of Ender and end crystals are taken out of every generated chest, including
 ## Installation
 
 1. Back up your world.
-2. Put [`enderite-fenix-1.0.2.jar`](dist/enderite-fenix-1.0.2.jar) in the server's `plugins` folder.
+2. Put [`enderite-fenix-1.0.3.jar`](dist/enderite-fenix-1.0.3.jar) in the server's `plugins` folder.
 3. Restart the server.
 
 Players are offered the textures when they join. **For players who decline them, worn Enderite armor may be invisible** and the ore looks like deepslate. To make the textures mandatory, set `required: true` in `plugins/EnderiteFenix/config.yml`. The same file has the amount of ore, the template chance and the void cooldown. In-game texts are in Brazilian Portuguese.

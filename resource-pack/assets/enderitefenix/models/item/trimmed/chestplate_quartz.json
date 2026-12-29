@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "enderitefenix:item/chestplate",
+    "layer1": "enderitefenix:trims/chestplate_quartz"
+  }
+}
