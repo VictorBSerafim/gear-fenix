@@ -30,6 +30,10 @@ As peças de Enderite são consertadas com barras de netherite.
 
 Os enfeites de armadura continuam quando a peça é melhorada. Todos os desenhos aparecem na armadura vestida, e o ícone do item recebe a cor do material do enfeite.
 
+## Armadura de netherite
+
+O pacote de texturas também deixa a armadura de netherite comum mais detalhada, nas cores originais, no corpo e nos ícones. Os enfeites também funcionam nela. Nada mais muda, e quem recusar as texturas vê a normal.
+
 ## Escama do dragão
 
 Quando um Dragão do End morre, cada jogador que causou dano nele recebe uma escama, direto no inventário. Nada é entregue durante a luta. Quem estiver fora do servidor, morto ou com o inventário cheio recebe assim que puder carregá-la. Dragões invocados de novo também valem.
@@ -60,7 +64,7 @@ Os Olhos do Ender e os cristais do End saem de todos os baús gerados pelo mapa,
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`enderite-fenix-1.0.3.jar`](dist/enderite-fenix-1.0.3.jar) na pasta `plugins` do servidor.
+2. Coloque o [`enderite-fenix-1.0.4.jar`](dist/enderite-fenix-1.0.4.jar) na pasta `plugins` do servidor.
 3. Reinicie o servidor.
 
 As texturas são oferecidas quando o jogador entra. **Para quem recusar, a armadura de Enderite vestida pode ficar invisível** e o minério parece ardósia. Para tornar as texturas obrigatórias, use `required: true` em `plugins/EnderiteFenix/config.yml`. No mesmo arquivo ficam a quantidade de minério, a chance do molde e a espera do vazio. Os textos do jogo estão em português do Brasil.

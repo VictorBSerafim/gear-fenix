@@ -1,5 +1,5 @@
 name: EnderiteFenix
-version: 1.0.3
+version: 1.0.4
 main: fenix.enderite.EnderitePlugin
 api-version: "1.21.4"
 description: An End ore that upgrades netherite equipment.
