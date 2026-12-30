@@ -1,11 +1,51 @@
-# Enderite Fenix
+# Gear Fenix
 
 [![Switch to English](https://img.shields.io/badge/English-30363d?style=for-the-badge)](README.md)
 [![Português](https://img.shields.io/badge/Portugu%C3%AAs-1f6feb?style=for-the-badge)](README.pt-BR.md)
 
-Um plugin para Paper 1.21.4 que adiciona a Enderite, um metal do End que melhora armaduras, armas e ferramentas de netherite. Ele também traz três revestimentos: Sculk para o diamante, ouro para a netherite e diamante para a Enderite.
+Um plugin para Paper 1.21.4 que retrabalha armaduras, armas e ferramentas:
 
-## Como conseguir
+- **Ouro** que vale a pena, entre o ferro e o diamante, e o upgrade de **ouro rosa**.
+- **Enderite**, um metal do End que melhora a netherite.
+- **Revestimentos:** Sculk para o diamante, ouro para a netherite e diamante para a Enderite.
+
+Até a versão 1.2.0 ele se chamava Enderite Fenix.
+
+## Ouro e ouro rosa
+
+As peças de ouro mantêm o visual e as receitas do jogo, com números novos. Para fazer ouro rosa:
+
+1. **Barra:** na bancada, junte 4 barras de ouro e 4 barras de cobre. Sai 1 barra de ouro rosa.
+2. **Upgrade:** na mesa de ferraria, coloque 1 bloco de cobre no lugar do molde, a peça de ouro e 1 barra de ouro rosa. Encantamentos, nome e enfeite continuam, e o desgaste segue na mesma proporção.
+
+Capacete, peitoral, calça e botas, nesta ordem:
+
+| Armadura | Ferro | Ouro | Ouro rosa | Diamante |
+|---|---|---|---|---|
+| Armadura | 2 / 6 / 5 / 2 | 3 / 7 / 5 / 2 | 3 / 7 / 6 / 3 | 3 / 8 / 6 / 3 |
+| Resistência por peça | 0 | 0,5 | 1 | 2 |
+| Durabilidade | 165 / 240 / 225 / 195 | 242 / 352 / 330 / 286 | 308 / 448 / 420 / 364 | 363 / 528 / 495 / 429 |
+
+| Armas e ferramentas | Ferro | Ouro | Ouro rosa | Diamante |
+|---|---|---|---|---|
+| Durabilidade | 250 | 800 | 1250 | 1561 |
+| Velocidade de mineração | 6 | 6,5 | 7,5 | 8 |
+| Dano da espada | 6 | 6,25 | 6,75 | 7 |
+| Dano do machado | 9 | 9 | 9 | 9 |
+| Ataques por segundo do machado | 0,9 | 0,93 | 0,97 | 1 |
+| Dano da picareta | 4 | 4,25 | 4,75 | 5 |
+| Dano da pá | 4,5 | 4,75 | 5,25 | 5,5 |
+| Ataques por segundo da enxada | 3 | 3,25 | 3,75 | 4 |
+
+- Os dois mineram até diamante, mas não obsidiana.
+- Os dois continuam os melhores para encantar, com 25 na armadura e 22 nas ferramentas, e continuam acalmando os piglins.
+- As peças de ouro que já existem recebem os números novos, com o desgaste na mesma proporção. O mesmo vale para o que está nos baús, inclusive nos portais em ruínas, e no chão.
+- **Piglins e outros mobs também usam o ouro novo**, então aguentam mais e batem mais forte.
+- Peças de ouro com nome, visual ou atributos próprios, dadas por outros plugins e datapacks, não mudam.
+- O conserto dos dois usa barras de ouro comuns. Peças de ouro rosa não podem ser unidas na bancada, porque virariam ouro comum: use a bigorna.
+- A armadura de ouro para cavalo não muda.
+
+## Como conseguir a Enderite
 
 1. **Minério:** enterrado na pedra do End das ilhas externas, nunca encostado no ar. Só a picareta de netherite ou de Enderite tira algo dele. Explosões não o destroem.
 2. **Fragmento:** derreta a Enderite bruta na fornalha ou no alto-forno.
@@ -15,7 +55,7 @@ Um plugin para Paper 1.21.4 que adiciona a Enderite, um metal do End que melhora
 
 O minério só aparece em chunks gerados depois da instalação do plugin.
 
-## Comparação com a netherite
+## Enderite comparada com a netherite
 
 | Peça | Mudança |
 |---|---|
@@ -84,16 +124,17 @@ Os Olhos do Ender e os cristais do End saem de todos os baús gerados pelo mapa,
 ## Instalação
 
 1. Faça um backup do mundo.
-2. Coloque o [`enderite-fenix-1.2.0.jar`](dist/enderite-fenix-1.2.0.jar) na pasta `plugins` do servidor.
-3. Reinicie o servidor.
+2. Se você usava o Enderite Fenix, desligue o servidor, apague o jar antigo e mude o nome da pasta `plugins/EnderiteFenix` para `plugins/GearFenix`. No `config.yml` dela, troque `url` e `sha1` pelos [desta versão](resources/config.yml). Os itens que os jogadores já têm continuam valendo.
+3. Coloque o [`gear-fenix-2.0.0.jar`](dist/gear-fenix-2.0.0.jar) na pasta `plugins` do servidor.
+4. Reinicie o servidor.
 
-As texturas são oferecidas quando o jogador entra. **Para quem recusar, a armadura de Enderite e a revestida, inclusive a de diamante com Sculk e a de netherite dourada, podem ficar invisíveis no corpo** e o minério parece ardósia. Para tornar as texturas obrigatórias, use `required: true` em `plugins/EnderiteFenix/config.yml`. No mesmo arquivo ficam a quantidade de minério, a chance do molde, a espera do vazio e o desconto na bigorna. Os textos do jogo estão em português do Brasil.
+As texturas são oferecidas quando o jogador entra. **Para quem recusar, a armadura de Enderite, a de ouro rosa e a revestida, inclusive a de diamante com Sculk e a de netherite dourada, podem ficar invisíveis no corpo** e o minério parece ardósia. Para tornar as texturas obrigatórias, use `required: true` em `plugins/GearFenix/config.yml`. No mesmo arquivo ficam a quantidade de minério, a chance do molde, a espera do vazio e o desconto na bigorna. Os textos do jogo estão em português do Brasil.
 
-Operadores podem pegar qualquer item com `/enderite <item>`, ou um de cada com `/enderite tudo`.
+Operadores podem pegar qualquer item com `/gear <item>`, ou um de cada com `/gear tudo`. O comando `/enderite` continua funcionando.
 
 ## Como funciona
 
-O jogo sem mods não mostra blocos novos, então o minério é uma ardósia infestada deitada. O jogo nunca a gera assim e ninguém consegue pegá-la no modo sobrevivência. Se você remover o plugin, as peças melhoradas continuam funcionando, mas fragmentos, barras, moldes e escamas viram chaves de desafio.
+O jogo sem mods não mostra blocos novos, então o minério é uma ardósia infestada deitada. O jogo nunca a gera assim e ninguém consegue pegá-la no modo sobrevivência. Se você remover o plugin, as peças melhoradas continuam funcionando, inclusive as de ouro, mas fragmentos, barras, moldes e escamas viram chaves de desafio.
 
 ## Planos
 
@@ -110,8 +151,8 @@ Você precisa do JDK 21 e da pasta de um servidor Paper 1.21.4 (build 232) que j
 
 ## Testes
 
-Testado em servidores Paper 1.21.4 (build 232) locais, com um jogador simulado: receitas, melhoria das nove peças, mineração, geração do minério, baús das cidades do End, o resgate do vazio, o peitoral alado, lutas contra o dragão e os três revestimentos com sensores de sculk, Warden, piglins, Endermen, shulkers e bigorna. As texturas ainda não foram conferidas em um cliente real.
+Testado em servidores Paper 1.21.4 (build 232) locais, com um jogador simulado: receitas, os números do ouro e do ouro rosa nas nove peças, a conversão do ouro antigo, melhoria das nove peças de Enderite, mineração, geração do minério, baús das cidades do End, o resgate do vazio, o peitoral alado, lutas contra o dragão e os três revestimentos com sensores de sculk, Warden, piglins, Endermen, shulkers e bigorna. As texturas ainda não foram conferidas em um cliente real.
 
 ## Licença
 
-[MIT](LICENSE). As asas vestidas são baseadas no élitro do Minecraft, e as armaduras e peças revestidas, nas dele; as texturas dos itens e do minério foram feitas com a ajuda de uma IA de imagens. Este não é um produto oficial do Minecraft e não tem ligação com a Mojang ou a Microsoft.
+[MIT](LICENSE). As asas vestidas são baseadas no élitro do Minecraft, e as armaduras, o ouro rosa e as peças revestidas, nas dele; as texturas dos itens e do minério foram feitas com a ajuda de uma IA de imagens. Este não é um produto oficial do Minecraft e não tem ligação com a Mojang ou a Microsoft.

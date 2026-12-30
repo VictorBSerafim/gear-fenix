@@ -1,13 +1,16 @@
-name: EnderiteFenix
-version: 1.2.0
-main: fenix.enderite.EnderitePlugin
+name: GearFenix
+version: 2.0.0
+main: fenix.gear.GearPlugin
 api-version: "1.21.4"
-description: An End ore that upgrades netherite equipment, and sculk, gold and diamond coats.
+description: Reworks the armor, weapons and tools of the server, with new gold, rose gold, Enderite and coats.
+# The plugin's first name. Other plugins still look for it.
+provides: [EnderiteFenix]
 commands:
-  enderite:
+  gear:
     description: Entrega um item do plugin, ou todos, para testes.
-    usage: "/enderite <item|tudo>"
-    permission: enderitefenix.admin
+    usage: "/gear <item|tudo>"
+    aliases: [enderite]
+    permission: gearfenix.admin
 permissions:
-  enderitefenix.admin:
+  gearfenix.admin:
     default: op

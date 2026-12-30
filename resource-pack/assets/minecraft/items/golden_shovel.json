@@ -1,0 +1,17 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "enderitefenix:rose_shovel",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/rose_shovel" }
+      },
+      {
+        "when": "enderitefenix:rose_hoe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/rose_hoe" }
+      }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "minecraft:item/golden_shovel" }
+  }
+}

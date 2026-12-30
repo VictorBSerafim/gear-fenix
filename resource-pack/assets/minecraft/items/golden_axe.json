@@ -1,0 +1,13 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "enderitefenix:rose_axe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/rose_axe" }
+      }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "minecraft:item/golden_axe" }
+  }
+}
