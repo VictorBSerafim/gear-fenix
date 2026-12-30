@@ -36,9 +36,14 @@ final class BackpackWings {
             return;
         }
         boolean hidden = !player.isGliding() && carriesChest(player);
-        Key look = hidden ? Gear.ARMOR_ASSET : WingedChestplate.ASSET;
         Equippable equippable = chestplate.getData(DataComponentTypes.EQUIPPABLE);
-        if (equippable != null && !look.equals(equippable.assetId()) && WingedChestplate.ID.equals(items.idOf(chestplate))) {
+        if (equippable == null) {
+            return;
+        }
+        boolean diamond = Plating.DIAMOND.armorAsset.equals(equippable.assetId()) || Plating.DIAMOND_WINGED_ASSET.equals(equippable.assetId());
+        Key look = diamond ? hidden ? Plating.DIAMOND.armorAsset : Plating.DIAMOND_WINGED_ASSET
+            : hidden ? Gear.ARMOR_ASSET : WingedChestplate.ASSET;
+        if (!look.equals(equippable.assetId()) && WingedChestplate.ID.equals(items.idOf(chestplate))) {
             // Changes the worn item in place. Putting it on again would play the equip sound.
             chestplate.setData(DataComponentTypes.EQUIPPABLE, equippable.toBuilder().assetId(look).build());
         }

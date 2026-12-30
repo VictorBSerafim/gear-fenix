@@ -4,6 +4,22 @@
     "property": "minecraft:custom_model_data",
     "cases": [
       {
+        "when": "enderitefenix:gold_shovel",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/gold_shovel" }
+      },
+      {
+        "when": "enderitefenix:diamond_shovel",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/diamond_shovel" }
+      },
+      {
+        "when": "enderitefenix:gold_hoe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/gold_hoe" }
+      },
+      {
+        "when": "enderitefenix:diamond_hoe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/diamond_hoe" }
+      },
+      {
         "when": "enderitefenix:hoe",
         "model": { "type": "minecraft:model", "model": "enderitefenix:item/hoe" }
       },

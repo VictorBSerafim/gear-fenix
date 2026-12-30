@@ -1,8 +1,8 @@
 name: EnderiteFenix
-version: 1.0.4
+version: 1.2.0
 main: fenix.enderite.EnderitePlugin
 api-version: "1.21.4"
-description: An End ore that upgrades netherite equipment.
+description: An End ore that upgrades netherite equipment, and sculk, gold and diamond coats.
 commands:
   enderite:
     description: Entrega um item do plugin, ou todos, para testes.

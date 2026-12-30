@@ -13,16 +13,18 @@ import org.bukkit.inventory.ItemStack;
 @SuppressWarnings("UnstableApiUsage")
 final class WingedChestplate {
     static final String ID = "winged_chestplate";
+    static final String LABEL = "Peitoral Alado de Enderite";
     static final Key ASSET = Key.key("enderitefenix", "enderite_winged");
 
     private WingedChestplate() {
     }
 
-    /** Everything on the chestplate stays, and the enchantments of the elytra that fit are added. */
+    /** Everything on the chestplate stays, its diamond coat too, and the enchantments of the elytra that fit are added. */
     static ItemStack join(ItemStack chestplate, ItemStack elytra, EnderiteItems items) {
+        Plating coat = items.platingOf(chestplate);
         ItemStack winged = chestplate.asOne();
         winged.editMeta(meta -> {
-            meta.itemName(Component.text("Peitoral Alado de Enderite", EnderiteItems.COLOR));
+            meta.itemName(coat == null ? Component.text(LABEL, EnderiteItems.COLOR) : coat.name(Gear.CHESTPLATE, true));
             List<Component> lore = new ArrayList<>();
             if (meta.hasLore()) {
                 lore.addAll(meta.lore());
@@ -37,10 +39,13 @@ final class WingedChestplate {
                 }
             }
             items.mark(meta, ID);
+            if (coat != null) {
+                items.setLook(meta, coat.look(ID));
+            }
         });
         winged.setData(DataComponentTypes.GLIDER);
         winged.setData(DataComponentTypes.EQUIPPABLE,
-            winged.getData(DataComponentTypes.EQUIPPABLE).toBuilder().assetId(ASSET).build());
+            winged.getData(DataComponentTypes.EQUIPPABLE).toBuilder().assetId(coat == null ? ASSET : Plating.DIAMOND_WINGED_ASSET).build());
         return winged;
     }
 }

@@ -4,6 +4,48 @@
     "property": "minecraft:custom_model_data",
     "cases": [
       {
+        "when": "enderitefenix:gold_boots",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:trim_material",
+          "cases": [
+            { "when": "minecraft:quartz", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_quartz" } },
+            { "when": "minecraft:iron", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_iron" } },
+            { "when": "minecraft:netherite", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_netherite" } },
+            { "when": "minecraft:redstone", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_redstone" } },
+            { "when": "minecraft:copper", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_copper" } },
+            { "when": "minecraft:gold", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_gold" } },
+            { "when": "minecraft:emerald", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_emerald" } },
+            { "when": "minecraft:diamond", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_diamond" } },
+            { "when": "minecraft:lapis", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_lapis" } },
+            { "when": "minecraft:amethyst", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_amethyst" } },
+            { "when": "minecraft:resin", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/gold_boots_resin" } }
+          ],
+          "fallback": { "type": "minecraft:model", "model": "enderitefenix:item/gold_boots" }
+        }
+      },
+      {
+        "when": "enderitefenix:diamond_boots",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:trim_material",
+          "cases": [
+            { "when": "minecraft:quartz", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_quartz" } },
+            { "when": "minecraft:iron", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_iron" } },
+            { "when": "minecraft:netherite", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_netherite" } },
+            { "when": "minecraft:redstone", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_redstone" } },
+            { "when": "minecraft:copper", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_copper" } },
+            { "when": "minecraft:gold", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_gold" } },
+            { "when": "minecraft:emerald", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_emerald" } },
+            { "when": "minecraft:diamond", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_diamond" } },
+            { "when": "minecraft:lapis", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_lapis" } },
+            { "when": "minecraft:amethyst", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_amethyst" } },
+            { "when": "minecraft:resin", "model": { "type": "minecraft:model", "model": "enderitefenix:item/trimmed/diamond_boots_resin" } }
+          ],
+          "fallback": { "type": "minecraft:model", "model": "enderitefenix:item/diamond_boots" }
+        }
+      },
+      {
         "when": "enderitefenix:boots",
         "model": {
           "type": "minecraft:select",

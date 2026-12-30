@@ -13,6 +13,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.PrepareSmithingEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.BlastingRecipe;
 import org.bukkit.inventory.FurnaceRecipe;
 import org.bukkit.inventory.ItemStack;
@@ -35,7 +36,9 @@ final class Recipes implements Listener {
 
     private final Plugin plugin;
     private final EnderiteItems items;
-    private final List<NamespacedKey> keys = new ArrayList<>();
+    private final List<NamespacedKey> sculkKeys = new ArrayList<>();
+    private final List<NamespacedKey> goldKeys = new ArrayList<>();
+    private final List<NamespacedKey> endKeys = new ArrayList<>();
 
     Recipes(Plugin plugin, EnderiteItems items) {
         this.plugin = plugin;
@@ -69,6 +72,36 @@ final class Recipes implements Listener {
         ItemStack chestplate = Gear.CHESTPLATE.upgrade(new ItemStack(Gear.CHESTPLATE.base), items);
         add(new SmithingTransformRecipe(key(WingedChestplate.ID), WingedChestplate.join(chestplate, new ItemStack(Material.ELYTRA), items),
             exact(Part.SCALE), new RecipeChoice.MaterialChoice(Gear.CHESTPLATE.base), new RecipeChoice.MaterialChoice(Material.ELYTRA)));
+
+        ShapedRecipe sculkTemplate = new ShapedRecipe(key("sculk_template"), items.create(Part.SCULK_TEMPLATE, 1));
+        sculkTemplate.shape("SSS", "SES", "SSS");
+        sculkTemplate.setIngredient('S', Material.SCULK);
+        sculkTemplate.setIngredient('E', Material.ECHO_SHARD);
+        add(sculkTemplate, sculkKeys);
+
+        ShapedRecipe goldTemplate = new ShapedRecipe(key("gold_template"), items.create(Part.GOLD_TEMPLATE, 1));
+        goldTemplate.shape("GGG", "GDG", "GGG");
+        goldTemplate.setIngredient('G', Material.GOLD_INGOT);
+        goldTemplate.setIngredient('D', Material.DIAMOND);
+        add(goldTemplate, goldKeys);
+
+        ShapedRecipe diamondTemplate = new ShapedRecipe(key("diamond_template"), items.create(Part.DIAMOND_TEMPLATE, 1));
+        diamondTemplate.shape(" D ", "DFD", " D ");
+        diamondTemplate.setIngredient('D', Material.DIAMOND);
+        diamondTemplate.setIngredient('F', exact(Part.FRAGMENT));
+        add(diamondTemplate);
+
+        for (Gear gear : Gear.values()) {
+            ItemStack netherite = new ItemStack(gear.base);
+            add(plating(Plating.SCULK, gear, new ItemStack(gear.diamond)), sculkKeys);
+            add(plating(Plating.GOLD, gear, netherite), goldKeys);
+            add(plating(Plating.DIAMOND, gear, gear.upgrade(netherite, items)), endKeys);
+        }
+    }
+
+    private SmithingTransformRecipe plating(Plating plating, Gear gear, ItemStack example) {
+        return new SmithingTransformRecipe(key(plating.look(gear.id())), plating.coat(example, items),
+            exact(plating.template), new RecipeChoice.MaterialChoice(plating.base(gear)), new RecipeChoice.MaterialChoice(plating.material));
     }
 
     void replacePotions() {
@@ -102,6 +135,10 @@ final class Recipes implements Listener {
     }
 
     private void add(Recipe recipe) {
+        add(recipe, endKeys);
+    }
+
+    private static void add(Recipe recipe, List<NamespacedKey> keys) {
         Bukkit.addRecipe(recipe);
         keys.add(((Keyed) recipe).getKey());
     }
@@ -127,14 +164,35 @@ final class Recipes implements Listener {
         } else if (items.is(table.getInputTemplate(), Part.SCALE)) {
             boolean joinable = Gear.CHESTPLATE.id().equals(items.idOf(piece)) && addition != null && addition.getType() == Material.ELYTRA;
             event.setResult(joinable ? WingedChestplate.join(piece, addition, items) : null);
+        } else {
+            for (Plating plating : Plating.values()) {
+                if (items.is(table.getInputTemplate(), plating.template)) {
+                    boolean fits = plating.fits(piece, items) && addition != null && addition.getType() == plating.material;
+                    event.setResult(fits ? plating.coat(piece, items) : null);
+                    return;
+                }
+            }
+            ItemStack result = event.getResult();
+            if (result != null && items.platingOf(result) == Plating.SCULK && result.getType() != piece.getType()) {
+                event.setResult(Plating.SCULK.remove(result, items));
+            }
         }
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        event.getPlayer().discoverRecipes(sculkKeys);
     }
 
     @EventHandler
     public void onWorldChange(PlayerChangedWorldEvent event) {
         Player player = event.getPlayer();
-        if (player.getWorld().getEnvironment() == World.Environment.THE_END) {
-            player.discoverRecipes(keys);
+        World.Environment place = player.getWorld().getEnvironment();
+        if (place == World.Environment.NETHER || place == World.Environment.THE_END) {
+            player.discoverRecipes(goldKeys);
+        }
+        if (place == World.Environment.THE_END) {
+            player.discoverRecipes(endKeys);
         }
     }
 }

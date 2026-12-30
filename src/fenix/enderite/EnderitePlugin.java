@@ -42,6 +42,16 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
             catalog.put(gear.command, gear.upgrade(new ItemStack(gear.base), items));
         }
         catalog.put("peitoral-alado", WingedChestplate.join(catalog.get(Gear.CHESTPLATE.command), new ItemStack(Material.ELYTRA), items));
+        for (Gear gear : Gear.values()) {
+            catalog.put(gear.command + "-" + Plating.SCULK.command, Plating.SCULK.coat(new ItemStack(gear.diamond), items));
+        }
+        for (Gear gear : Gear.values()) {
+            catalog.put(gear.command + "-" + Plating.GOLD.command, Plating.GOLD.coat(new ItemStack(gear.base), items));
+        }
+        for (Gear gear : Gear.values()) {
+            catalog.put(gear.command + "-" + Plating.DIAMOND.command, Plating.DIAMOND.coat(catalog.get(gear.command), items));
+        }
+        catalog.put("peitoral-alado-" + Plating.DIAMOND.command, Plating.DIAMOND.coat(catalog.get("peitoral-alado"), items));
 
         Recipes recipes = new Recipes(this, items);
         recipes.register();
@@ -57,7 +67,13 @@ public final class EnderitePlugin extends JavaPlugin implements Listener {
         DragonScales scales = new DragonScales(this, items);
         scales.start();
         new BackpackWings(items).start(this);
-        for (Listener listener : List.of(this, recipes, ore, rescue, scales, new CityLoot(items, getConfig().getDouble("chance-do-molde")))) {
+        try {
+            getServer().getPluginManager().registerEvents(new PlatingEffects(items, getConfig().getInt("desconto-na-bigorna")), this);
+        } catch (IllegalArgumentException e) {
+            getLogger().severe("Wrong value in config.yml, the gold and diamond coats do nothing: " + e.getMessage());
+        }
+        for (Listener listener : List.of(this, recipes, ore, rescue, scales, new SculkEffects(items),
+            new CityLoot(items, getConfig().getDouble("chance-do-molde")))) {
             getServer().getPluginManager().registerEvents(listener, this);
         }
         Set<Material> removedFromChests = EnumSet.noneOf(Material.class);

@@ -3,7 +3,7 @@
 [![English](https://img.shields.io/badge/English-1f6feb?style=for-the-badge)](README.md)
 [![Mudar para português](https://img.shields.io/badge/Portugu%C3%AAs-30363d?style=for-the-badge)](README.pt-BR.md)
 
-A Paper 1.21.4 plugin that adds Enderite, an End metal that upgrades netherite armor, weapons and tools.
+A Paper 1.21.4 plugin that adds Enderite, an End metal that upgrades netherite armor, weapons and tools. It also adds three coats: sculk for diamond, gold for netherite and diamond for Enderite.
 
 ## Getting Enderite
 
@@ -32,7 +32,27 @@ Armor trims stay when a piece is upgraded. All patterns show on the worn armor, 
 
 ## Netherite armor
 
-The texture pack also gives the normal netherite armor a more detailed look, in its original colours, both worn and as items. Armor trims work on it too. Nothing else about it changes, and players who decline the textures see the normal one.
+The normal netherite armor keeps the game's own look, and Enderite armor has the same shape in its own colour. Armor trims show on both, worn and on the item icons.
+
+## Coats: sculk, gold and diamond
+
+Each one helps in the dimension where its armor is the best: sculk in the ancient cities, gold in the Nether and diamond in the End.
+
+A coat goes on a finished piece in a smithing table and uses up one template per piece. Protection, damage and durability stay the same, and so does everything already on the piece.
+
+| | Sculk, only on diamond | Gold, only on netherite | Diamond, only on Enderite |
+|---|---|---|---|
+| Template | 8 sculk blocks around 1 echo shard | 8 gold ingots around 1 diamond | 4 diamonds around 1 Enderite fragment |
+| Smithing table | Template, piece and 1 echo shard | Template, piece and 1 gold ingot | Template, piece and 1 diamond block |
+| Armor, one piece worn | Sculk sensors don't hear your steps, jumps and falls. Opening chests and other noises still count | Piglins leave you alone, as with golden armor. Opening their chests, breaking gold or hitting them still makes them angry | Endermen don't mind being looked at. They fight back if you hit them |
+| Armor, full set | You don't get the Darkness of Wardens and shriekers | | Shulker bullets still hurt but don't make you float |
+| Weapons and tools | Breaking blocks and hitting with them doesn't alert the sensors | Anvils cost 30% fewer levels, never less than 1 | They don't break. When worn out they stop working until repaired |
+
+- **The coat comes off when the piece moves up to the next material.** Sculk diamond becomes plain netherite, and golden netherite becomes plain Enderite, ready for the next coat.
+- Sculk doesn't fool the Warden, and stepping on a shrieker still sets it off.
+- The winged chestplate also takes the diamond, and a diamond chestplate keeps it when joined with an elytra.
+- Coated pieces can't be joined in a crafting grid, which would lose the coat. Repair them in an anvil.
+- The discount doesn't help with work the anvil already refuses as too expensive.
 
 ## Dragon scale
 
@@ -64,10 +84,10 @@ Eyes of Ender and end crystals are taken out of every generated chest, including
 ## Installation
 
 1. Back up your world.
-2. Put [`enderite-fenix-1.0.4.jar`](dist/enderite-fenix-1.0.4.jar) in the server's `plugins` folder.
+2. Put [`enderite-fenix-1.2.0.jar`](dist/enderite-fenix-1.2.0.jar) in the server's `plugins` folder.
 3. Restart the server.
 
-Players are offered the textures when they join. **For players who decline them, worn Enderite armor may be invisible** and the ore looks like deepslate. To make the textures mandatory, set `required: true` in `plugins/EnderiteFenix/config.yml`. The same file has the amount of ore, the template chance and the void cooldown. In-game texts are in Brazilian Portuguese.
+Players are offered the textures when they join. **For players who decline them, worn Enderite and coated armor, sculk diamond and golden netherite included, may be invisible** and the ore looks like deepslate. To make the textures mandatory, set `required: true` in `plugins/EnderiteFenix/config.yml`. The same file has the amount of ore, the template chance, the void cooldown and the anvil discount. In-game texts are in Brazilian Portuguese.
 
 Operators can get any item with `/enderite <item>`, or one of each with `/enderite tudo`.
 
@@ -90,8 +110,8 @@ You need JDK 21 and the folder of a Paper 1.21.4 (build 232) server that has bee
 
 ## Test status
 
-Tested on local Paper 1.21.4 (build 232) servers with a simulated player: recipes, upgrades of all nine pieces, mining, ore generation, End city chests, the void rescue, the winged chestplate and dragon fights. The textures have not been checked on a real client yet.
+Tested on local Paper 1.21.4 (build 232) servers with a simulated player: recipes, upgrades of all nine pieces, mining, ore generation, End city chests, the void rescue, the winged chestplate, dragon fights, and the three coats with sculk sensors, a Warden, piglins, Endermen, shulkers and anvils. The textures have not been checked on a real client yet.
 
 ## License
 
-[MIT](LICENSE). The worn wings are based on Minecraft's elytra, and the item and ore textures were made with the help of an image AI. Not an official Minecraft product and not associated with Mojang or Microsoft.
+[MIT](LICENSE). The worn wings are based on Minecraft's elytra, and the armor and coated pieces on its own ones; the item and ore textures were made with the help of an image AI. Not an official Minecraft product and not associated with Mojang or Microsoft.

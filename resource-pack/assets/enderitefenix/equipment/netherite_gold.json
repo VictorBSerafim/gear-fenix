@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "enderitefenix:netherite_gold" } ],
+    "humanoid_leggings": [ { "texture": "enderitefenix:netherite_gold" } ]
+  }
+}

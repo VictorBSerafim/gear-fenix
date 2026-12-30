@@ -10,6 +10,9 @@ chance-do-molde: 50
 # De quanto em quanto tempo, em minutos, o conjunto completo salva o jogador do vazio.
 espera-do-vazio: 20
 
+# Quanto as armas e ferramentas de netherite dourada economizam na bigorna, em % dos níveis.
+desconto-na-bigorna: 30
+
 # Troca as receitas da Bedrock Essence e da Axolotl Blessing, do Hardcore Revive.
 receitas-das-pocoes: true
 
@@ -20,7 +23,7 @@ tirar-dos-baus:
 
 texturas:
   enabled: true
-  url: "https://raw.githubusercontent.com/VictorBSerafim/enderite-fenix/main/dist/enderite-fenix-textures-1.0.4.zip"
-  sha1: "0118908c2a14a478ad3fe41c5e4bd68a2bcb3379"
+  url: "https://raw.githubusercontent.com/VictorBSerafim/enderite-fenix/main/dist/enderite-fenix-textures-1.2.0.zip"
+  sha1: "19c71752a68cb55168b7cacd4aa9e7d7750eb2b8"
   prompt: "Texturas da Enderite deste servidor."
   required: false

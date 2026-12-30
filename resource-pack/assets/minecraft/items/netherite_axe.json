@@ -4,6 +4,14 @@
     "property": "minecraft:custom_model_data",
     "cases": [
       {
+        "when": "enderitefenix:gold_axe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/gold_axe" }
+      },
+      {
+        "when": "enderitefenix:diamond_axe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/diamond_axe" }
+      },
+      {
         "when": "enderitefenix:axe",
         "model": { "type": "minecraft:model", "model": "enderitefenix:item/axe" }
       }

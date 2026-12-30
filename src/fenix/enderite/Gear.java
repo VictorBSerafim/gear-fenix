@@ -8,6 +8,7 @@ import io.papermc.paper.datacomponent.item.Tool;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
@@ -16,7 +17,7 @@ import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
-/** The nine netherite pieces that can be upgraded, and what each one becomes. */
+/** The nine kinds of equipment, and what each netherite piece becomes when upgraded. */
 @SuppressWarnings("UnstableApiUsage")
 enum Gear {
     SWORD(Material.NETHERITE_SWORD, "espada", "Espada de Enderite", EquipmentSlot.HAND, 2600, 0),
@@ -34,17 +35,21 @@ enum Gear {
     private static final double EXTRA_DAMAGE = 1;
     private static final double EXTRA_TOUGHNESS = 1;
     private static final double EXTRA_KNOCKBACK_RESISTANCE = 0.05;
+    static final List<Gear> ARMOR = Stream.of(values()).filter(Gear::isArmor).toList();
     static final Key ARMOR_ASSET = Key.key("enderitefenix", "enderite");
 
     final Material base;
+    /** The same piece one step earlier. */
+    final Material diamond;
     final String command;
     final EquipmentSlot slot;
-    private final String label;
+    final String label;
     private final int durability;
     private final double extraArmor;
 
     Gear(Material base, String command, String label, EquipmentSlot slot, int durability, double extraArmor) {
         this.base = base;
+        this.diamond = Material.valueOf(base.name().replace("NETHERITE", "DIAMOND"));
         this.command = command;
         this.label = label;
         this.slot = slot;
@@ -70,10 +75,21 @@ enum Gear {
         return slot != EquipmentSlot.HAND;
     }
 
-    /** A copy of the piece made of Enderite. Its enchantments, name, trim, wear and other plugins' data stay. */
+    String labelOf(String material) {
+        return label.replace("Enderite", material);
+    }
+
+    /**
+     * A copy of the piece made of Enderite. Its enchantments, name, trim, wear and other plugins' data stay. A gold coat
+     * comes off.
+     */
     ItemStack upgrade(ItemStack piece, EnderiteItems items) {
+        Plating coat = items.platingOf(piece);
         ItemStack upgraded = piece.asOne();
         upgraded.editMeta(meta -> {
+            if (coat != null) {
+                coat.strip(meta, items);
+            }
             meta.itemName(Component.text(label, EnderiteItems.COLOR));
             meta.setAttributeModifiers(attributes());
             if (isArmor()) {
@@ -93,11 +109,15 @@ enum Gear {
         } else if (this != SWORD) {
             upgraded.setData(DataComponentTypes.TOOL, faster(upgraded.getData(DataComponentTypes.TOOL)));
         }
-        if (this == HOE) {
-            // Other server packs change the look of the hoe (Vane's sickles do) and may be on top of ours.
-            upgraded.setData(DataComponentTypes.ITEM_MODEL, SHOVEL.base.key());
-        }
+        applyItemModel(upgraded, base);
         return upgraded;
+    }
+
+    /** Other server packs change the look of the hoe (Vane's sickles do) and may be on top of ours. */
+    void applyItemModel(ItemStack piece, Material material) {
+        if (this == HOE) {
+            piece.setData(DataComponentTypes.ITEM_MODEL, (material == diamond ? SHOVEL.diamond : SHOVEL.base).key());
+        }
     }
 
     private Multimap<Attribute, AttributeModifier> attributes() {

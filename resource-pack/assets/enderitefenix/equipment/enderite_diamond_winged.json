@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [ { "texture": "enderitefenix:enderite_diamond" } ],
+    "wings": [ { "texture": "enderitefenix:enderite" } ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
+      {
+        "when": "enderitefenix:sculk_shovel",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/sculk_shovel" }
+      },
+      {
+        "when": "enderitefenix:sculk_hoe",
+        "model": { "type": "minecraft:model", "model": "enderitefenix:item/sculk_hoe" }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/diamond_shovel"
+    }
+  }
+}
